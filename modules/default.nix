@@ -102,25 +102,7 @@
 
       statusline.lualine = {
         enable = true;
-
-        integrations = {
-          breadcrumbs = {
-            nvim-navic = {
-              enable = true;
-            };
-          };
-        };
       };
-
-      luaConfigPost = ''
-        require("nvim-navic").setup({
-          icons = {
-              enabled = false,
-          },
-          depth_limit = 5,
-          depth_limit_indicator = "…",
-        })
-      '';
 
       ui.noice = {
         enable = true;
