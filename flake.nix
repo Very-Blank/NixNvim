@@ -26,18 +26,15 @@
   in {
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
 
-    mkPackage = {
-      system,
-      extraModule ? {},
-    }:
+    mkPackage = pkgs: module:
       (inputs.nvf.lib.neovimConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
+        inherit pkgs;
 
         modules = [
           ({...}: {
             imports = [
               inputs.colors.nixosModules.default
-              extraModule
+              module
               ./modules
             ];
           })
@@ -45,7 +42,7 @@
       }).neovim;
 
     packages = forAllSystems (system: {
-      default = self.mkPackage {system = system;};
+      default = self.mkPackage nixpkgs.legacyPackages.${system} {};
     });
   };
 }

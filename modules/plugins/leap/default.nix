@@ -13,11 +13,9 @@ in {
         enable = lib.mkEnableOption "leap.nvim plugin (easy motion)";
 
         mappings = {
-          leapForwardTo = mkMappingOption "Leap forward" "<leader>s";
-          leapBackwardTo = mkMappingOption "Leap backward" "<leader>S";
-          # leapForwardTill = mkMappingOption "Leap forward till" "sx";
-          # leapBackwardTill = mkMappingOption "Leap backward till" "sX";
-          leapFromWindow = mkMappingOption "Leap from window" "<leader>gs";
+          leapForwardTo = mkMappingOption "Leap" "Leap forward" "<leader>s";
+          leapBackwardTo = mkMappingOption "Leap" "Leap backward" "<leader>S";
+          leapFromWindow = mkMappingOption "Leap" "Leap from window" "<leader>gs";
         };
       };
     };
@@ -39,8 +37,6 @@ in {
         keys = [
           (mkKeymap ["n" "o" "x"] cfg.mappings.leapForwardTo "<Plug>(leap-forward)" {desc = "Leap forward";})
           (mkKeymap ["n" "o" "x"] cfg.mappings.leapBackwardTo "<Plug>(leap-backward)" {desc = "Leap backward";})
-          # (mkKeymap ["n" "o" "x"] cfg.mappings.leapForwardTill "<Plug>(leap-forward-till)" {desc = "Leap forward till";})
-          # (mkKeymap ["n" "o" "x"] cfg.mappings.leapBackwardTill "<Plug>(leap-backward-till)" {desc = "Leap backward till";})
           (mkKeymap ["n" "o" "x"] cfg.mappings.leapFromWindow "<Plug>(leap-from-window)" {desc = "Leap from window";})
         ];
 

@@ -19,8 +19,10 @@
         base16-colors = config.colors.palette;
       };
 
-      globals.mapleader = " ";
-      globals.maplocalleader = " ";
+      globals = {
+        mapleader = " ";
+        maplocalleader = " ";
+      };
 
       lineNumberMode = "number";
 
@@ -92,13 +94,33 @@
 
       notes.todo-comments.enable = true; # you can get quicklist by "tdq"
 
-      mini.ai.enable = true;
-      mini.surround.enable = true;
-      mini.icons.enable = true;
+      mini = {
+        ai.enable = true;
+        surround.enable = true;
+        icons.enable = true;
+      };
 
       statusline.lualine = {
         enable = true;
+
+        integrations = {
+          breadcrumbs = {
+            nvim-navic = {
+              enable = true;
+            };
+          };
+        };
       };
+
+      luaConfigPost = ''
+        require("nvim-navic").setup({
+          icons = {
+              enabled = false,
+          },
+          depth_limit = 5,
+          depth_limit_indicator = "…",
+        })
+      '';
 
       ui.noice = {
         enable = true;
@@ -111,14 +133,20 @@
         enable = true;
       };
 
-      visuals.indent-blankline.enable = true;
+      visuals = {
+        indent-blankline.enable = true;
+      };
 
-      lsp.enable = true;
-      lsp.formatOnSave = true;
+      lsp = {
+        enable = true;
+        formatOnSave = true;
+      };
 
-      treesitter.enable = true;
-      treesitter.indent.enable = true;
-      treesitter.highlight.enable = true;
+      treesitter = {
+        enable = true;
+        indent.enable = true;
+        highlight.enable = true;
+      };
 
       languages = {
         nix = {
