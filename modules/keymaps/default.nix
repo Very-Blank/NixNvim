@@ -59,6 +59,7 @@
 
       autocomplete.blink-cmp = {
         mappings = {
+          complete = "<C-h>";
           confirm = "<C-y>";
           previous = "<C-p>";
           next = "<C-n>";

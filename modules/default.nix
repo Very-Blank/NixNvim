@@ -67,7 +67,7 @@
           group = "highlight-yank";
           callback = lib.generators.mkLuaInline ''
             function()
-              vim.hl.on_yank({ higroup = "IncSearch", timeout = 150, on_macro = true })
+              vim.hl.hl_op({ higroup = "IncSearch", timeout = 150, on_macro = true })
             end
           '';
           desc = "Highlight when yanking (copying) text";
@@ -82,6 +82,13 @@
 
       autocomplete.blink-cmp = {
         enable = true;
+
+        setupOpts = {
+          completion = {
+            menu.auto_show = false;
+          };
+        };
+
         setupOpts.cmdline = {
           keymap.preset = "inherit";
           completion = {
@@ -116,7 +123,19 @@
       };
 
       visuals = {
-        indent-blankline.enable = true;
+        indent-blankline = {
+          enable = true;
+          setupOpts = {
+            indent = {
+              char = map toString (lib.range 1 9);
+              highlight = ["IblIndent"];
+            };
+
+            scope = {
+              enabled = false;
+            };
+          };
+        };
       };
 
       lsp = {
@@ -159,6 +178,11 @@
           extensions.render-markdown-nvim.enable = true;
         };
       };
+
+      extraPackages = [
+        pkgs.ripgrep
+        pkgs.fd
+      ];
     };
   };
 }

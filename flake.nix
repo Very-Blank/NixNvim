@@ -26,23 +26,27 @@
   in {
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
 
-    mkPackage = pkgs: module:
-      (inputs.nvf.lib.neovimConfiguration {
-        inherit pkgs;
-
-        modules = [
-          ({...}: {
-            imports = [
-              inputs.colors.nixosModules.default
-              module
-              ./modules
-            ];
-          })
-        ];
-      }).neovim;
-
     packages = forAllSystems (system: {
-      default = self.mkPackage nixpkgs.legacyPackages.${system} {};
+      default = let
+        pkgs = nixpkgs.legacyPackages.${system};
+        lib = pkgs.lib;
+      in
+        lib.makeOverridable (
+          module:
+            (inputs.nvf.lib.neovimConfiguration {
+              inherit pkgs;
+
+              modules = [
+                ({...}: {
+                  imports = [
+                    inputs.colors.nixosModules.default
+                    module
+                    ./modules
+                  ];
+                })
+              ];
+            }).neovim
+        ) {};
     });
   };
 }
