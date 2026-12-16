@@ -1,12 +1,15 @@
 {
   "nodes": {
     "colors": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
       "locked": {
-        "lastModified": 1787827599,
-        "narHash": "sha256-O6crTjXQO7Gavtfm3ncG8OvsEvk9n3YpwTEF8X7id1A=",
+        "lastModified": 1797425537,
+        "narHash": "sha256-CYKIQ2Q5Iaoc2m4Tfj7/63mH+d3Ctp8fwfTNcrD/9Og=",
         "owner": "Very-Blank",
         "repo": "colors",
-        "rev": "a43fc260ee5d8f76c36e6032a68862cba49c64a0",
+        "rev": "dcdc5573d7a827b84c0eaad90abcbaadbe165829",
         "type": "github"
       },
       "original": {
@@ -49,17 +52,27 @@
     "nixpkgs": {
       "locked": {
         "lastModified": 1797333387,
-        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
         "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.zst"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
     "nvf": {
@@ -87,7 +100,7 @@
     "root": {
       "inputs": {
         "colors": "colors",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nvf": "nvf"
       }
     }

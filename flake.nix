@@ -1,9 +1,13 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs = {
+      url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    };
 
-    nvf.url = "github:NotAShelf/nvf";
-    nvf.inputs.nixpkgs.follows = "nixpkgs";
+    nvf = {
+      url = "github:NotAShelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     colors = {
       url = "github:Very-Blank/colors";
@@ -35,6 +39,7 @@
           module:
             (inputs.nvf.lib.neovimConfiguration {
               inherit pkgs;
+              extraSpecialArgs = {colors = inputs.colors;};
 
               modules = [
                 ({...}: {

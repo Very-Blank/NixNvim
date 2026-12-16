@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  colors,
   config,
   ...
 }: {
@@ -99,14 +100,6 @@
         };
       };
 
-      notes.todo-comments.enable = true; # you can get quicklist by "tdq"
-
-      mini = {
-        ai.enable = true;
-        surround.enable = true;
-        icons.enable = true;
-      };
-
       statusline.lualine = {
         enable = true;
       };
@@ -127,8 +120,7 @@
           enable = true;
           setupOpts = {
             indent = {
-              char = map toString (lib.range 1 9);
-              highlight = ["IblIndent"];
+              highlight = ["base0A" "base0B" "base0C" "base0D" "base0E"];
             };
 
             scope = {
@@ -137,6 +129,13 @@
           };
         };
       };
+
+      highlight =
+        lib.mkMerge
+        (map (x: {
+            "base0${x}".fg = "#${colors.lib.mix config.colors.palette."base0${x}" config.colors.palette.base00 0.35}";
+          })
+          ["A" "B" "C" "D" "E"]);
 
       lsp = {
         enable = true;
